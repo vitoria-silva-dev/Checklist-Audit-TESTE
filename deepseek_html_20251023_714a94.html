@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Checklist para Auditorias - Omni</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
     <style>
         :root {
             --primary-color: #2c3e50;
@@ -51,14 +48,6 @@
             text-align: center;
             font-size: 2rem;
             margin-bottom: 10px;
-        }
-        
-        .header-controls {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 15px;
-            flex-wrap: wrap;
         }
         
         .progress-container {
@@ -122,10 +111,6 @@
             transform: translateY(-2px);
         }
         
-        button i {
-            font-size: 0.9em;
-        }
-        
         .quick-actions {
             display: flex;
             gap: 10px;
@@ -163,30 +148,15 @@
             align-items: center;
         }
         
-        .group-progress {
-            font-size: 0.9rem;
-            color: var(--dark-color);
-        }
-        
         .question-item {
             padding: 15px;
             border-bottom: 1px solid #eee;
-            transition: background-color 0.3s;
-        }
-        
-        .question-item:hover {
-            background-color: #f9f9f9;
-        }
-        
-        .question-item:last-child {
-            border-bottom: none;
         }
         
         .question-code {
             font-weight: bold;
             color: var(--primary-color);
             margin-bottom: 5px;
-            font-size: 1.1rem;
         }
         
         .question-text {
@@ -200,28 +170,12 @@
             border-radius: 4px;
             margin-bottom: 10px;
             font-size: 0.9rem;
-            border-left: 4px solid var(--secondary-color);
-        }
-        
-        .requirements {
-            font-size: 0.8rem;
-            color: #666;
-            margin-top: 5px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        
-        .req-operational, .req-maintenance {
-            margin-bottom: 3px;
-            flex: 1;
-            min-width: 200px;
         }
         
         .status-options {
             display: flex;
             gap: 10px;
-            margin: 15px 0;
+            margin: 10px 0;
             flex-wrap: wrap;
         }
         
@@ -232,19 +186,10 @@
             font-weight: bold;
             transition: all 0.3s;
             border: 2px solid transparent;
-            flex: 1;
-            min-width: 80px;
-            text-align: center;
-        }
-        
-        .status-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
         
         .status-btn.active {
             border-color: var(--dark-color);
-            transform: scale(1.05);
         }
         
         .status-NC { background-color: var(--danger-color); color: white; }
@@ -261,7 +206,6 @@
             border-radius: 4px;
             resize: vertical;
             min-height: 80px;
-            font-family: inherit;
         }
         
         .stats {
@@ -280,11 +224,6 @@
             border-radius: 8px;
             text-align: center;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s;
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-5px);
         }
         
         .stat-value {
@@ -319,70 +258,24 @@
             transform: translateX(0);
         }
         
-        .file-input {
-            display: none;
-        }
-        
-        .file-label {
-            display: inline-block;
-            padding: 10px 15px;
-            background-color: var(--secondary-color);
-            color: white;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-        
-        .file-label:hover {
-            background-color: #2980b9;
-        }
-        
         @media (max-width: 768px) {
             .filters {
                 flex-direction: column;
             }
             
-            .filter-group {
-                width: 100%;
-            }
-            
             .status-options {
-                width: 100%;
                 justify-content: space-between;
-            }
-            
-            .stats {
-                flex-direction: column;
-            }
-            
-            .requirements {
-                flex-direction: column;
             }
         }
     </style>
 </head>
 <body>
-    <div class="notification" id="notification">Dados salvos com sucesso!</div>
+    <div class="notification" id="notification">✓ Dados salvos!</div>
     
     <header>
         <div class="container">
-            <h1><i class="fas fa-clipboard-check"></i> Sistema de Checklist para Auditorias - Omni</h1>
-            <p style="text-align: center;">Gerencie suas 300+ perguntas de auditoria de forma eficiente</p>
-            
-            <div class="header-controls">
-                <input type="file" id="excelFile" class="file-input" accept=".xlsx, .xls">
-                <label for="excelFile" class="file-label">
-                    <i class="fas fa-file-excel"></i> Importar do Excel
-                </label>
-                
-                <button id="loadBackup">
-                    <i class="fas fa-folder-open"></i> Carregar Backup
-                </button>
-                
-                <button id="createBackup">
-                    <i class="fas fa-save"></i> Criar Backup
-                </button>
-            </div>
+            <h1><i class="fas fa-clipboard-check"></i> Checklist Auditoria - Omni</h1>
+            <p style="text-align: center;">Sistema completo para gerenciamento de auditorias</p>
         </div>
     </header>
     
@@ -392,21 +285,21 @@
             <div class="progress-bar">
                 <div class="progress-fill" id="progressFill" style="width: 0%"></div>
             </div>
-            <p id="progressText">0% completo (0 de 0 perguntas respondidas)</p>
+            <p id="progressText">0% completo (0 de 0 perguntas)</p>
         </div>
         
         <div class="filters">
             <div class="filter-group">
-                <label for="groupFilter"><i class="fas fa-filter"></i> Filtrar por Grupo:</label>
+                <label for="groupFilter"><i class="fas fa-filter"></i> Grupo:</label>
                 <select id="groupFilter">
                     <option value="all">Todos os Grupos</option>
                 </select>
             </div>
             
             <div class="filter-group">
-                <label for="statusFilter"><i class="fas fa-filter"></i> Filtrar por Status:</label>
+                <label for="statusFilter"><i class="fas fa-filter"></i> Status:</label>
                 <select id="statusFilter">
-                    <option value="all">Todos os Status</option>
+                    <option value="all">Todos</option>
                     <option value="NC">Não Conforme (NC)</option>
                     <option value="OM">Observação Menor (OM)</option>
                     <option value="CF">Conforme (CF)</option>
@@ -416,32 +309,33 @@
             </div>
             
             <div class="filter-group">
-                <label for="searchFilter"><i class="fas fa-search"></i> Buscar Pergunta:</label>
+                <label for="searchFilter"><i class="fas fa-search"></i> Buscar:</label>
                 <input type="text" id="searchFilter" placeholder="Digite para buscar...">
             </div>
         </div>
         
         <div class="quick-actions">
-            <button id="applyCF"><i class="fas fa-check-circle"></i> Aplicar CF em Todas</button>
-            <button id="applyNA"><i class="fas fa-ban"></i> Aplicar NA em Todas</button>
-            <button id="applyNV"><i class="fas fa-eye-slash"></i> Aplicar NV em Todas</button>
-            <button id="resetAll"><i class="fas fa-eraser"></i> Limpar Todas</button>
-            <button id="showAll"><i class="fas fa-list"></i> Mostrar Todas</button>
+            <button id="applyCF"><i class="fas fa-check"></i> CF em Todas</button>
+            <button id="applyNA"><i class="fas fa-ban"></i> NA em Todas</button>
             <button id="showPending"><i class="fas fa-clock"></i> Apenas Pendentes</button>
+            <button id="resetAll"><i class="fas fa-eraser"></i> Limpar Tudo</button>
         </div>
         
         <div class="questions-container" id="questionsContainer">
-            <!-- As perguntas serão carregadas aqui dinamicamente -->
+            <div style="text-align: center; padding: 40px; color: #666;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 15px;"></i>
+                <p>Carregando perguntas...</p>
+            </div>
         </div>
         
         <div class="stats">
             <div class="stat-card">
-                <h3><i class="fas fa-list-alt"></i> Total</h3>
+                <h3><i class="fas fa-list"></i> Total</h3>
                 <div class="stat-value" id="totalQuestions">0</div>
             </div>
             
             <div class="stat-card">
-                <h3><i class="fas fa-check-circle"></i> Respondidas</h3>
+                <h3><i class="fas fa-check"></i> Respondidas</h3>
                 <div class="stat-value" id="answeredQuestions">0</div>
             </div>
             
@@ -457,22 +351,14 @@
         </div>
         
         <div class="export-options">
-            <button id="exportPDF"><i class="fas fa-file-pdf"></i> Exportar PDF</button>
-            <button id="exportExcel"><i class="fas fa-file-excel"></i> Exportar Excel</button>
-            <button id="saveData"><i class="fas fa-save"></i> Salvar Agora</button>
-            <button id="printReport"><i class="fas fa-print"></i> Imprimir Relatório</button>
+            <button id="saveData"><i class="fas fa-save"></i> Salvar Dados</button>
+            <button id="loadData"><i class="fas fa-folder-open"></i> Carregar Dados</button>
+            <button id="exportData"><i class="fas fa-download"></i> Exportar Backup</button>
         </div>
     </div>
 
     <script>
-        // Configuração do sistema
-        const CONFIG = {
-            AUTO_SAVE: true,
-            AUTO_SAVE_DELAY: 2000, // 2 segundos
-            BACKUP_PREFIX: 'audit_checklist_backup_'
-        };
-
-        // Dados das perguntas
+        // Dados do sistema
         const questionGroups = [
             { id: '01', name: 'Certificação' },
             { id: '02', name: 'Ferramentas' },
@@ -487,32 +373,7 @@
             { id: '11', name: 'Relatórios Periódicos' }
         ];
 
-        // Respostas genéricas
-        const genericResponses = {
-            'CF': 'Conforme verificado durante a auditoria, atendendo aos requisitos estabelecidos.',
-            'NV': 'Não foi possível verificar durante a auditoria devido a [especificar motivo].',
-            'NA': 'Não se aplica ao escopo desta auditoria conforme definido no planejamento.'
-        };
-
-        // Elementos do DOM
-        const elements = {
-            groupFilter: document.getElementById('groupFilter'),
-            statusFilter: document.getElementById('statusFilter'),
-            searchFilter: document.getElementById('searchFilter'),
-            questionsContainer: document.getElementById('questionsContainer'),
-            progressFill: document.getElementById('progressFill'),
-            progressText: document.getElementById('progressText'),
-            totalQuestions: document.getElementById('totalQuestions'),
-            answeredQuestions: document.getElementById('answeredQuestions'),
-            pendingQuestions: document.getElementById('pendingQuestions'),
-            progressPercentage: document.getElementById('progressPercentage'),
-            notification: document.getElementById('notification'),
-            excelFile: document.getElementById('excelFile')
-        };
-
-        // Variáveis globais
         let questions = [];
-        let autoSaveTimer = null;
 
         // Inicialização
         function init() {
@@ -520,111 +381,72 @@
             loadQuestionsData();
             setupEventListeners();
             loadFromLocalStorage();
-            updateProgress();
-            
-            // Salvar automaticamente a cada X segundos
-            if (CONFIG.AUTO_SAVE) {
-                setInterval(saveToLocalStorage, CONFIG.AUTO_SAVE_DELAY);
-            }
-            
-            showNotification('Sistema carregado com sucesso!', 'success');
+            showNotification('Sistema carregado!', 'success');
         }
 
-        // Configurar event listeners
-        function setupEventListeners() {
-            // Filtros
-            elements.groupFilter.addEventListener('change', loadQuestions);
-            elements.statusFilter.addEventListener('change', loadQuestions);
-            elements.searchFilter.addEventListener('input', loadQuestions);
-            
-            // Ações rápidas
-            document.getElementById('applyCF').addEventListener('click', () => applyStatusToAll('CF'));
-            document.getElementById('applyNA').addEventListener('click', () => applyStatusToAll('NA'));
-            document.getElementById('applyNV').addEventListener('click', () => applyStatusToAll('NV'));
-            document.getElementById('resetAll').addEventListener('click', resetAllQuestions);
-            document.getElementById('showAll').addEventListener('click', showAllQuestions);
-            document.getElementById('showPending').addEventListener('click', showPendingQuestions);
-            
-            // Exportação
-            document.getElementById('exportPDF').addEventListener('click', exportToPDF);
-            document.getElementById('exportExcel').addEventListener('click', exportToExcel);
-            document.getElementById('saveData').addEventListener('click', () => {
-                saveToLocalStorage();
-                showNotification('Dados salvos com sucesso!', 'success');
-            });
-            document.getElementById('printReport').addEventListener('click', printReport);
-            
-            // Backup
-            document.getElementById('createBackup').addEventListener('click', createBackup);
-            document.getElementById('loadBackup').addEventListener('click', loadBackup);
-            elements.excelFile.addEventListener('change', handleExcelImport);
-            
-            // Salvar antes de sair
-            window.addEventListener('beforeunload', (e) => {
-                if (hasUnsavedChanges()) {
-                    saveToLocalStorage();
-                }
-            });
-        }
-
-        // Carregar grupos
         function loadQuestionGroups() {
             questionGroups.forEach(group => {
                 const option = document.createElement('option');
                 option.value = group.id;
                 option.textContent = `${group.id} - ${group.name}`;
-                elements.groupFilter.appendChild(option);
+                document.getElementById('groupFilter').appendChild(option);
             });
         }
 
-        // Carregar dados das perguntas
         function loadQuestionsData() {
-            // Tenta carregar do localStorage primeiro
-            const saved = localStorage.getItem('auditChecklistQuestions');
-            if (saved) {
-                questions = JSON.parse(saved);
-                return;
-            }
-            
-            // Dados padrão (exemplo)
+            // Dados de exemplo - substitua pelos seus dados reais
             questions = [
                 {
                     id: '01-001',
                     group: '01',
                     text: 'O COM e as suas EO, ou a autorização da ANAC para execução de manutenção no local estão disponíveis para inspeção pelo púbico e pela ANAC?',
                     guidance: '(a) O COM e suas EO estão expostos em local de acesso ao público e ANAC; (b) O COM e suas EO expostos ou disponíveis são os documentos vigentes; (c) Os documentos expostos ou disponíveis estão completos e em bom estado de conservação.',
-                    reqOperational: 'RBAC 119',
-                    reqMaintenance: 'RBAC 145.5, MOM 3.1, IOGP 690-4.1C.1, IOGP 690-4.1C.3',
+                    status: null,
+                    notes: ''
+                },
+                {
+                    id: '01-002',
+                    group: '01',
+                    text: 'As especificações operativas disponíveis estão válidas, atualizadas e de acordo com os serviços da base?',
+                    guidance: '(a) Cobre as categorias e classes do serviço, quando certificada pelo RBAC 145; (b) Cobre os equipamentos trabalhados na base; (c) O suplemento EASA permanece atualizado; (d) O suplemento EASA está disponível para consulta; (e) O suplemento EASA encontra-se assinado;',
                     status: null,
                     notes: ''
                 }
-                // Adicione mais perguntas conforme necessário
             ];
+
+            // Adicionar mais perguntas de exemplo
+            for (let i = 3; i <= 20; i++) {
+                const groupId = i <= 10 ? '01' : '02';
+                questions.push({
+                    id: `${groupId}-${i.toString().padStart(3, '0')}`,
+                    group: groupId,
+                    text: `Pergunta de exemplo ${groupId}-${i.toString().padStart(3, '0')} para demonstração do sistema.`,
+                    guidance: 'Esta é uma orientação de exemplo para a pergunta.',
+                    status: null,
+                    notes: ''
+                });
+            }
             
-            // Salvar dados padrão
-            saveQuestionsData();
+            loadQuestions();
         }
 
-        // Carregar perguntas na interface
         function loadQuestions() {
-            elements.questionsContainer.innerHTML = '';
-            
-            const selectedGroup = elements.groupFilter.value;
-            const selectedStatus = elements.statusFilter.value;
-            const searchTerm = elements.searchFilter.value.toLowerCase();
+            const container = document.getElementById('questionsContainer');
+            const selectedGroup = document.getElementById('groupFilter').value;
+            const selectedStatus = document.getElementById('statusFilter').value;
+            const searchTerm = document.getElementById('searchFilter').value.toLowerCase();
             
             // Filtrar perguntas
             const filteredQuestions = questions.filter(question => {
                 const groupMatch = selectedGroup === 'all' || question.group === selectedGroup;
                 const statusMatch = selectedStatus === 'all' || question.status === selectedStatus;
                 const searchMatch = question.text.toLowerCase().includes(searchTerm) || 
-                                   question.id.toLowerCase().includes(searchTerm) ||
-                                   question.guidance.toLowerCase().includes(searchTerm);
+                                   question.id.toLowerCase().includes(searchTerm);
                 
                 return groupMatch && statusMatch && searchMatch;
             });
             
-            // Agrupar por grupo
+            // Agrupar
             const groupedQuestions = {};
             filteredQuestions.forEach(question => {
                 if (!groupedQuestions[question.group]) {
@@ -633,357 +455,213 @@
                 groupedQuestions[question.group].push(question);
             });
             
-            // Renderizar grupos e perguntas
+            // Renderizar
+            container.innerHTML = '';
+            
             Object.keys(groupedQuestions).forEach(groupId => {
                 const group = questionGroups.find(g => g.id === groupId);
                 const groupQuestions = groupedQuestions[groupId];
-                const groupProgress = calculateGroupProgress(groupQuestions);
                 
                 const groupElement = document.createElement('div');
                 groupElement.className = 'question-group';
                 
                 const groupHeader = document.createElement('div');
                 groupHeader.className = 'group-header';
-                groupHeader.innerHTML = `
-                    <span>${groupId} - ${group.name}</span>
-                    <span class="group-progress">${groupProgress.answered}/${groupProgress.total} (${groupProgress.percentage}%)</span>
-                `;
+                groupHeader.textContent = `${groupId} - ${group.name} (${groupQuestions.length} perguntas)`;
                 
                 groupElement.appendChild(groupHeader);
                 
                 groupQuestions.forEach(question => {
-                    const questionElement = createQuestionElement(question);
+                    const questionElement = document.createElement('div');
+                    questionElement.className = 'question-item';
+                    
+                    questionElement.innerHTML = `
+                        <div class="question-code">${question.id}</div>
+                        <div class="question-text">${question.text}</div>
+                        <div class="question-guidance">${question.guidance}</div>
+                        <div class="status-options">
+                            ${['NC', 'OM', 'CF', 'NV', 'NA'].map(status => `
+                                <button class="status-btn status-${status} ${question.status === status ? 'active' : ''}" 
+                                        onclick="setQuestionStatus('${question.id}', '${status}')">
+                                    ${status}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <textarea class="notes" placeholder="Observações..." 
+                                  onchange="updateQuestionNotes('${question.id}', this.value)">${question.notes}</textarea>
+                    `;
+                    
                     groupElement.appendChild(questionElement);
                 });
                 
-                elements.questionsContainer.appendChild(groupElement);
+                container.appendChild(groupElement);
             });
             
             updateProgress();
         }
 
-        // Criar elemento de pergunta
-        function createQuestionElement(question) {
-            const questionElement = document.createElement('div');
-            questionElement.className = 'question-item';
-            questionElement.dataset.id = question.id;
-            
-            questionElement.innerHTML = `
-                <div class="question-code">${question.id}</div>
-                <div class="question-text">${question.text}</div>
-                <div class="question-guidance">${question.guidance}</div>
-                <div class="requirements">
-                    <div class="req-operational"><strong>Operacional:</strong> ${question.reqOperational}</div>
-                    <div class="req-maintenance"><strong>Manutenção:</strong> ${question.reqMaintenance}</div>
-                </div>
-                <div class="status-options">
-                    ${['NC', 'OM', 'CF', 'NV', 'NA'].map(status => `
-                        <button class="status-btn status-${status} ${question.status === status ? 'active' : ''}" 
-                                data-status="${status}" onclick="setQuestionStatus('${question.id}', '${status}')">
-                            ${status}
-                        </button>
-                    `).join('')}
-                </div>
-                <textarea class="notes" placeholder="Observações (opcional)" 
-                          onchange="updateQuestionNotes('${question.id}', this.value)">${question.notes}</textarea>
-            `;
-            
-            return questionElement;
-        }
-
-        // Calcular progresso do grupo
-        function calculateGroupProgress(groupQuestions) {
-            const total = groupQuestions.length;
-            const answered = groupQuestions.filter(q => q.status !== null).length;
-            const percentage = total > 0 ? Math.round((answered / total) * 100) : 0;
-            
-            return { total, answered, percentage };
-        }
-
-        // Definir status da pergunta
         function setQuestionStatus(questionId, status) {
             const question = questions.find(q => q.id === questionId);
             if (question) {
                 question.status = status;
-                
-                // Preencher automaticamente com resposta genérica se aplicável
-                if (['CF', 'NV', 'NA'].includes(status) && genericResponses[status] && !question.notes) {
-                    question.notes = genericResponses[status];
-                }
-                
-                triggerAutoSave();
+                saveToLocalStorage();
                 loadQuestions();
-                showNotification(`Status atualizado para ${status}`, 'success');
+                showNotification(`Status: ${status}`, 'success');
             }
         }
 
-        // Atualizar observações
         function updateQuestionNotes(questionId, notes) {
             const question = questions.find(q => q.id === questionId);
             if (question) {
                 question.notes = notes;
-                triggerAutoSave();
+                saveToLocalStorage();
             }
         }
 
-        // Atualizar progresso geral
         function updateProgress() {
             const total = questions.length;
             const answered = questions.filter(q => q.status !== null).length;
             const pending = total - answered;
             const percentage = total > 0 ? Math.round((answered / total) * 100) : 0;
             
-            elements.progressFill.style.width = `${percentage}%`;
-            elements.progressText.textContent = `${percentage}% completo (${answered} de ${total} perguntas respondidas)`;
-            elements.totalQuestions.textContent = total;
-            elements.answeredQuestions.textContent = answered;
-            elements.pendingQuestions.textContent = pending;
-            elements.progressPercentage.textContent = `${percentage}%`;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+            document.getElementById('progressText').textContent = `${percentage}% completo (${answered} de ${total} perguntas)`;
+            document.getElementById('totalQuestions').textContent = total;
+            document.getElementById('answeredQuestions').textContent = answered;
+            document.getElementById('pendingQuestions').textContent = pending;
+            document.getElementById('progressPercentage').textContent = `${percentage}%`;
         }
 
-        // Ações em lote
-        function applyStatusToAll(status) {
-            if (confirm(`Deseja aplicar o status ${status} a TODAS as ${questions.length} perguntas?`)) {
-                questions.forEach(question => {
-                    question.status = status;
-                    if (['CF', 'NV', 'NA'].includes(status) && genericResponses[status]) {
-                        question.notes = genericResponses[status];
-                    }
-                });
-                
-                triggerAutoSave();
-                loadQuestions();
-                showNotification(`Status ${status} aplicado a todas as perguntas`, 'success');
-            }
-        }
-
-        function resetAllQuestions() {
-            if (confirm('Deseja limpar TODAS as respostas?')) {
-                questions.forEach(question => {
-                    question.status = null;
-                    question.notes = '';
-                });
-                
-                triggerAutoSave();
-                loadQuestions();
-                showNotification('Todas as respostas foram limpas', 'success');
-            }
-        }
-
-        function showAllQuestions() {
-            elements.groupFilter.value = 'all';
-            elements.statusFilter.value = 'all';
-            elements.searchFilter.value = '';
-            loadQuestions();
-        }
-
-        function showPendingQuestions() {
-            elements.statusFilter.value = 'all';
-            const pendingQuestions = questions.filter(q => q.status === null);
-            if (pendingQuestions.length === 0) {
-                showNotification('Não há perguntas pendentes!', 'info');
-                return;
-            }
-            
-            // Focar na primeira pergunta pendente
-            const firstPending = pendingQuestions[0];
-            const group = questionGroups.find(g => g.id === firstPending.group);
-            elements.groupFilter.value = firstPending.group;
-            loadQuestions();
-            
-            setTimeout(() => {
-                const questionElement = document.querySelector(`[data-id="${firstPending.id}"]`);
-                if (questionElement) {
-                    questionElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-            }, 100);
-        }
-
-        // Sistema de salvamento
         function saveToLocalStorage() {
-            try {
-                localStorage.setItem('auditChecklistQuestions', JSON.stringify(questions));
-                localStorage.setItem('auditChecklistLastSave', new Date().toISOString());
-                return true;
-            } catch (e) {
-                console.error('Erro ao salvar:', e);
-                showNotification('Erro ao salvar dados!', 'error');
-                return false;
-            }
+            localStorage.setItem('auditChecklistData', JSON.stringify(questions));
         }
 
         function loadFromLocalStorage() {
-            try {
-                const saved = localStorage.getItem('auditChecklistQuestions');
-                if (saved) {
-                    const savedQuestions = JSON.parse(saved);
-                    
-                    // Mesclar dados salvos
-                    savedQuestions.forEach(savedQuestion => {
-                        const question = questions.find(q => q.id === savedQuestion.id);
-                        if (question) {
-                            question.status = savedQuestion.status;
-                            question.notes = savedQuestion.notes;
-                        }
-                    });
-                    
-                    const lastSave = localStorage.getItem('auditChecklistLastSave');
-                    if (lastSave) {
-                        showNotification(`Dados carregados (último save: ${new Date(lastSave).toLocaleString()})`, 'success');
+            const saved = localStorage.getItem('auditChecklistData');
+            if (saved) {
+                const savedQuestions = JSON.parse(saved);
+                savedQuestions.forEach(savedQuestion => {
+                    const question = questions.find(q => q.id === savedQuestion.id);
+                    if (question) {
+                        question.status = savedQuestion.status;
+                        question.notes = savedQuestion.notes;
                     }
-                    
-                    loadQuestions();
-                }
-            } catch (e) {
-                console.error('Erro ao carregar:', e);
+                });
+                loadQuestions();
             }
         }
 
-        function saveQuestionsData() {
-            localStorage.setItem('auditChecklistQuestions', JSON.stringify(questions));
-        }
-
-        function triggerAutoSave() {
-            if (autoSaveTimer) {
-                clearTimeout(autoSaveTimer);
-            }
-            
-            autoSaveTimer = setTimeout(() => {
-                if (saveToLocalStorage()) {
-                    console.log('Auto-save realizado');
-                }
-            }, 1000);
-        }
-
-        function hasUnsavedChanges() {
-            // Implementar lógica para detectar mudanças não salvas
-            return true;
-        }
-
-        // Sistema de backup
-        function createBackup() {
-            const backupData = {
-                questions: questions,
-                timestamp: new Date().toISOString(),
-                version: '1.0'
-            };
-            
-            const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${CONFIG.BACKUP_PREFIX}${new Date().toISOString().split('T')[0]}.json`;
-            a.click();
+        function exportBackup() {
+            const dataStr = JSON.stringify(questions, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `backup-auditoria-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
             URL.revokeObjectURL(url);
-            
-            showNotification('Backup criado com sucesso!', 'success');
+            showNotification('Backup exportado!', 'success');
         }
 
-        function loadBackup() {
+        function importBackup() {
             const input = document.createElement('input');
             input.type = 'file';
             input.accept = '.json';
-            input.onchange = (e) => {
+            input.onchange = e => {
                 const file = e.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = (event) => {
-                        try {
-                            const backupData = JSON.parse(event.target.result);
-                            if (backupData.questions && Array.isArray(backupData.questions)) {
-                                questions = backupData.questions;
-                                saveQuestionsData();
-                                loadQuestions();
-                                showNotification('Backup carregado com sucesso!', 'success');
-                            } else {
-                                throw new Error('Formato de backup inválido');
+                const reader = new FileReader();
+                reader.onload = e => {
+                    try {
+                        const backupData = JSON.parse(e.target.result);
+                        backupData.forEach(backupQuestion => {
+                            const question = questions.find(q => q.id === backupQuestion.id);
+                            if (question) {
+                                question.status = backupQuestion.status;
+                                question.notes = backupQuestion.notes;
                             }
-                        } catch (error) {
-                            showNotification('Erro ao carregar backup: ' + error.message, 'error');
-                        }
-                    };
-                    reader.readAsText(file);
-                }
+                        });
+                        saveToLocalStorage();
+                        loadQuestions();
+                        showNotification('Backup importado!', 'success');
+                    } catch (error) {
+                        showNotification('Erro ao importar backup', 'error');
+                    }
+                };
+                reader.readAsText(file);
             };
             input.click();
         }
 
-        // Importação do Excel
-        function handleExcelImport(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const data = new Uint8Array(e.target.result);
-                    const workbook = XLSX.read(data, { type: 'array' });
-                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const jsonData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
-                    
-                    // Processar dados do Excel
-                    processExcelData(jsonData);
-                    showNotification('Dados do Excel importados com sucesso!', 'success');
-                } catch (error) {
-                    showNotification('Erro ao importar Excel: ' + error.message, 'error');
+        function setupEventListeners() {
+            document.getElementById('applyCF').addEventListener('click', () => {
+                questions.forEach(q => q.status = 'CF');
+                saveToLocalStorage();
+                loadQuestions();
+                showNotification('CF aplicado a todas!', 'success');
+            });
+
+            document.getElementById('applyNA').addEventListener('click', () => {
+                questions.forEach(q => q.status = 'NA');
+                saveToLocalStorage();
+                loadQuestions();
+                showNotification('NA aplicado a todas!', 'success');
+            });
+
+            document.getElementById('showPending').addEventListener('click', () => {
+                document.getElementById('statusFilter').value = 'all';
+                const pending = questions.filter(q => q.status === null);
+                if (pending.length === 0) {
+                    showNotification('Não há pendentes!', 'info');
+                    return;
                 }
-            };
-            reader.readAsArrayBuffer(file);
+                document.getElementById('groupFilter').value = pending[0].group;
+                loadQuestions();
+            });
+
+            document.getElementById('resetAll').addEventListener('click', () => {
+                if (confirm('Limpar TODAS as respostas?')) {
+                    questions.forEach(q => {
+                        q.status = null;
+                        q.notes = '';
+                    });
+                    saveToLocalStorage();
+                    loadQuestions();
+                    showNotification('Dados resetados!', 'success');
+                }
+            });
+
+            document.getElementById('saveData').addEventListener('click', () => {
+                saveToLocalStorage();
+                showNotification('Dados salvos!', 'success');
+            });
+
+            document.getElementById('loadData').addEventListener('click', loadFromLocalStorage);
+            document.getElementById('exportData').addEventListener('click', exportBackup);
+
+            // Import via click no loadData (duplo clique)
+            let clickCount = 0;
+            document.getElementById('loadData').addEventListener('click', () => {
+                clickCount++;
+                if (clickCount === 2) {
+                    importBackup();
+                    clickCount = 0;
+                }
+                setTimeout(() => { clickCount = 0; }, 500);
+            });
         }
 
-        function processExcelData(data) {
-            // Implementar processamento específico do seu formato Excel
-            console.log('Dados do Excel:', data);
-            // Aqui você converteria os dados do Excel para o formato das perguntas
-        }
-
-        // Exportação
-        function exportToPDF() {
-            showNotification('Exportando para PDF...', 'info');
-            // Implementação real usando jsPDF
-            setTimeout(() => {
-                showNotification('PDF exportado com sucesso!', 'success');
-            }, 1000);
-        }
-
-        function exportToExcel() {
-            showNotification('Exportando para Excel...', 'info');
-            // Implementação real usando SheetJS
-            setTimeout(() => {
-                showNotification('Excel exportado com sucesso!', 'success');
-            }, 1000);
-        }
-
-        function printReport() {
-            window.print();
-        }
-
-        // Sistema de notificações
-        function showNotification(message, type = 'success') {
-            const notification = elements.notification;
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
             notification.textContent = message;
             notification.className = 'notification show';
-            
-            // Cor baseada no tipo
-            if (type === 'error') {
-                notification.style.backgroundColor = var(--danger-color);
-            } else if (type === 'info') {
-                notification.style.backgroundColor = var(--secondary-color);
-            } else {
-                notification.style.backgroundColor = var(--success-color);
-            }
             
             setTimeout(() => {
                 notification.className = 'notification';
             }, 3000);
         }
 
-        // Inicializar a aplicação
+        // Inicializar
         document.addEventListener('DOMContentLoaded', init);
-
-        // Funções globais para uso nos event listeners
-        window.setQuestionStatus = setQuestionStatus;
-        window.updateQuestionNotes = updateQuestionNotes;
     </script>
 </body>
 </html>
